@@ -14,6 +14,7 @@ __pycache__/
 *.sqlite
 *.sqlite3
 memory.db
+memory.db-*
 employees.db
 chroma_db/
 
