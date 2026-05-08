@@ -1,0 +1,69 @@
+OVERVIEW
+
+You will build an internal HR AI assistant that answers employee questions from two sources: company policy documents and a structured employee database. This reflects a real use case and will allow us to evaluate how you design, build, and reason about Agentic AI systems.
+
+---
+
+WHAT YOU WILL RECEIVE (attached)
+
+Policy documents (5 PDFs):
+  - policy_01_annual_leave.pdf
+  - policy_02_remote_work.pdf
+  - policy_03_performance_review.pdf
+  - policy_04_code_of_conduct.pdf
+  - policy_05_training_development.pdf
+
+Structured data (1 CSV):
+  - employees.csv
+
+---
+
+TASKS
+
+1. RAG Pipeline
+   Ingest the 5 policy PDFs into a local vector store. Use free, open-source embeddings (e.g. sentence-transformers). Retrieve relevant chunks to answer policy-related questions accurately. Justify your chunking strategy in your write-up.
+
+2. Structured Data Tool
+   Build a tool the agent can call to query the employee CSV — covering leave balances, department, hire date, remote model, performance rating, and training budget. Use pandas or SQLite.
+
+3. Agent Orchestration
+   Wire both tools into an agent using LangChain, LangGraph, or any open-source framework. The agent must route each question to the correct tool, handle ambiguous questions gracefully, and respond with "I don't know" when the answer is not in the data.
+
+4. FastAPI Endpoint
+   Expose the agent via a POST /ask endpoint.
+   Input:  { "employee_id": "EMP001", "question": "How many leave days do I have left?" }
+   Output: { "answer": "...", "source": "rag | structured_data | unknown" }
+
+5. Write-Up (inside README)
+   Explain: which LLM you chose and why, your chunking approach, how the agent decides which tool to use, and what the system cannot do yet.
+
+---
+
+FREE STACK ONLY — NO PAID APIS
+
+You must not use any paid services. Suggested free options:
+
+  LLM:          Ollama (Llama 3 / Mistral) — or — Groq free tier — or — Gemini free tier
+  Embeddings:   sentence-transformers (local)
+  Vector store: ChromaDB or FAISS (local)
+  Agent:        LangChain or LangGraph
+  API:          FastAPI
+  Data:         pandas or SQLite
+
+The reviewer must be able to run your submission with no API keys and no cloud accounts.
+
+---
+
+DELIVERABLES
+
+Please submit the following by the end of 7/May/2026 :
+
+  1. A public GitHub repository link
+  2. The repo must run locally with: pip install -r requirements.txt + one start command
+  3. 5 example questions tested with actual agent responses (in README or a test script)
+  4. Design write-up inside the README
+
+---
+
+Bonus (optional, no extra cost): add in-memory session memory so the agent remembers context within a conversation.
+

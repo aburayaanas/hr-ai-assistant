@@ -1,0 +1,36 @@
+# =============================================================================
+# HR AI Assistant - Python Dependencies
+# =============================================================================
+# Install with:
+#   pip install -r requirements.txt
+#
+# For GPU-accelerated sentence-transformers (CUDA 12.x), install PyTorch first:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu121
+# =============================================================================
+
+# LangChain core & integrations
+langchain>=0.2.0
+langchain-openai>=0.1.8
+langchain-huggingface>=0.0.3
+langchain-chroma>=0.1.1
+langchain-community>=0.2.0
+langgraph>=0.0.30
+langgraph-checkpoint-sqlite>=1.0.0
+
+# Embedding model backend
+sentence-transformers>=3.0.0
+
+# Vector database
+chromadb>=0.5.0
+
+# Environment variable management
+python-dotenv>=1.0.0
+pypdf>=4.0.0
+sentence-transformers>=3.0.0
+pandas>=2.0.0
+
+# Underlying ML libraries (GPU build recommended)
+torch>=2.3.0
+fastapi>=0.110.0
+uvicorn>=0.28.0
+

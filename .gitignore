@@ -1,0 +1,26 @@
+# Virtual Environments
+.venv/
+.venv311/
+env/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Databases (MUST NOT PUSH)
+*.db
+*.sqlite
+*.sqlite3
+memory.db
+employees.db
+chroma_db/
+
+# Environment variables
+.env
+.env.local
+
+# IDEs
+.vscode/
+.idea/
